@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UI/UX Internship Portfolio and Documents">
+    <title>UI/UX Internship Portfolio</title>
+    
+    <!-- Fonts matching the template -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fraunces for chunky serif headers, Inter for clean body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons for lightweight, clean SVG icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- GSAP for Advanced Animations (UI UX Pro Max Standard) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --card-border: rgba(255, 255, 255, 0.04);
+            --text-main: #f3f3f3;
+            --text-muted: #888888;
+            
+            /* Accent Colors from template */
+            --accent-cyan: #06b6d4;
+            --accent-magenta: #d946ef;
+            --accent-green: #22c55e;
+            --accent-yellow: #eab308;
+            --accent-blue: #3b82f6;
+            
+            /* Enhanced Spacing */
+            --radius-card: 32px;
+            --font-heading: 'Fraunces', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-body);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            /* Recitfied more space around the grid */
+            padding: 5rem 2rem;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Bento Box Grid - Increased gaps for more space */
+        .bento-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem; /* Increased from 1.25rem */
+            grid-auto-rows: minmax(min-content, auto);
+            /* Hidden initially for GSAP reveal */
+            visibility: hidden;
+        }
+
+        /* Card Base - Increased padding */
+        .bento-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--card-border);
+            padding: 3rem 2.5rem; /* Increased padding */
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            will-change: transform, box-shadow;
+            /* Removed native CSS transition so GSAP handles hover smoothly */
+        }
+
+        /* Grid Spans */
+        .span-2-col {
+            grid-column: span 2;
+        }
+        
+        .span-2-row {
+            grid-row: span 2;
+        }
+
+        /* Header specific */
+        .header-card {
+            padding-bottom: 4rem;
+        }
+
+        .header-card h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem; /* Slightly larger */
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: var(--accent-cyan);
+            font-family: monospace;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        /* Card Content */
+        .icon-wrapper {
+            margin-bottom: 1.5rem;
+        }
+
+        .icon-wrapper svg {
+            width: 28px;
+            height: 28px;
+            stroke-width: 2.5;
+        }
+
+        /* Colored Icons */
+        .icon-magenta { color: var(--accent-magenta); }
+        .icon-green { color: var(--accent-green); }
+        .icon-cyan { color: var(--accent-cyan); }
+        .icon-yellow { color: var(--accent-yellow); }
+        .icon-blue { color: var(--accent-blue); }
+
+        h2.card-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        p.card-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            flex-grow: 1;
+        }
+        
+        .header-card p.card-desc {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            max-width: 95%;
+        }
+
+        /* Tags / Pills */
+        .tags {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #a3a3a3;
+            background-color: #1a1a1a;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-family: monospace;
+            letter-spacing: 0.02em;
+        }
+
+        /* Link Icon overlay */
+        .link-icon {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: #525252;
+            opacity: 0;
+        }
+
+        /* Document Links inside card */
+        .doc-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: auto;
+        }
+
+        .doc-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .doc-link:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .doc-link svg {
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            .span-2-col {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .span-2-col {
+                grid-column: span 1;
+            }
+            .bento-card {
+                padding: 2.5rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="bento-grid">
+        
+        <!-- Header / Intro Card (Top Left) -->
+        <div class="bento-card header-card span-2-col">
+            <h1>Godfrey T R</h1>
+            <p class="subtitle">&lt; UI/UX Intern /&gt; | SkillCraft</p>
+            <p class="card-desc">
+                Dedicated to crafting intuitive digital experiences and premium interfaces. This portfolio showcases advanced UI designs, comprehensive case studies, and official internship documentation built entirely with a robust bento-grid design system.
+            </p>
+        </div>
+
+        <!-- Project 04 (Top Right) -->
+        <a href="./projects/SKILLCAFT_UIUX-04.pdf" target="_blank" class="bento-card interactive-card">
+            <div class="icon-wrapper icon-magenta">
+                <i data-feather="monitor"></i>
+            </div>
+            <i data-feather="arrow-up-right" class="link-icon"></i>
+            <h2 class="card-title">Project 04</h2>
+            <p class="card-desc">Advanced UI design and interactive prototypes tailored for high-end digital platforms.</p>
+            <div class="tags">
+                <span class="tag">Figma</span>
+                <span class="tag">Prototyping</span>
+            </div>
+        </a>
+
+        <!-- Project 03 (Middle Right) -->
+        <a href="./projects/SKILLCAFT_UIUX-03.pdf" target="_blank" class="bento-card interactive-card">
+            <div class="icon-wrapper icon-green">
+                <i data-feather="layout"></i>
+            </div>
+            <i data-feather="arrow-up-right" class="link-icon"></i>
+            <h2 class="card-title">Project 03</h2>
+            <p class="card-desc">Comprehensive wireframing and final high-fidelity screens for seamless user journeys.</p>
+            <div class="tags">
+                <span class="tag">Wireframes</span>
+                <span class="tag">Hi-Fi</span>
+            </div>
+        </a>
+
+        <!-- Project 02 (Bottom Left) -->
+        <a href="./projects/SKILLCAFT_UIUX-02.pdf" target="_blank" class="bento-card interactive-card span-2-col">
+            <div class="icon-wrapper icon-cyan">
+                <i data-feather="terminal"></i>
+            </div>
+            <i data-feather="arrow-up-right" class="link-icon"></i>
+            <h2 class="card-title">Project 02</h2>
+            <p class="card-desc">In-depth design mockups and a comprehensive case study documenting research, problem-solving, and visual execution for a complex application.</p>
+            <div class="tags">
+                <span class="tag">Case Study</span>
+                <span class="tag">UI Mockups</span>
+            </div>
+        </a>
+
+        <!-- Internship Documents (Bottom Middle) -->
+        <div class="bento-card interactive-card">
+            <div class="icon-wrapper icon-yellow">
+                <i data-feather="award"></i>
+            </div>
+            <h2 class="card-title">Internship Docs</h2>
+            <p class="card-desc" style="margin-bottom: 1.5rem;">Official credentials and recommendation letters.</p>
+            
+            <div class="doc-links">
+                <a href="./documents/UIUX-Certificate_1_1.pdf" target="_blank" class="doc-link">
+                    Certificate <i data-feather="external-link"></i>
+                </a>
+                <a href="./documents/UIUX-LOR_1_1.pdf" target="_blank" class="doc-link">
+                    Letter of Rec <i data-feather="external-link"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Project 01 (Bottom Right) -->
+        <a href="./projects/SKILLCAFT_UIUX-01.pdf" target="_blank" class="bento-card interactive-card">
+            <div class="icon-wrapper icon-blue">
+                <i data-feather="search"></i>
+            </div>
+            <i data-feather="arrow-up-right" class="link-icon"></i>
+            <h2 class="card-title">Project 01</h2>
+            <p class="card-desc">Initial UI/UX project documentation and foundational research insights.</p>
+            <div class="tags">
+                <span class="tag">UX Research</span>
+            </div>
+        </a>
+
+    </main>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+
+        // GSAP Animations (UI/UX Pro Max Guidelines)
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Initial Reveal Stagger Animation
+        // Prevent FOUC
+        gsap.set('.bento-grid', { visibility: 'visible' });
+        
+        gsap.from('.bento-card', { 
+            opacity: 0, 
+            y: 30, 
+            duration: 0.6, 
+            stagger: 0.1, 
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: '.bento-grid',
+                start: 'top 85%'
+            }
+        });
+
+        // 2. Premium Hover Micro-interactions (Standard Tier)
+        const interactiveCards = document.querySelectorAll('.interactive-card');
+        
+        interactiveCards.forEach(card => {
+            // Animate card lift
+            const cardTween = gsap.to(card, { 
+                y: -6, 
+                scale: 1.01, 
+                boxShadow: '0 20px 40px rgba(0,0,0,0.4)', 
+                borderColor: 'rgba(255,255,255,0.15)',
+                duration: 0.3, 
+                ease: 'power2.out',
+                paused: true
+            });
+
+            // Animate tags color on hover
+            const tags = card.querySelectorAll('.tag');
+            const tagsTween = tags.length ? gsap.to(tags, {
+                color: '#d4d4d4',
+                borderColor: 'rgba(255,255,255,0.2)',
+                duration: 0.2,
+                ease: 'power1.out',
+                paused: true
+            }) : null;
+
+            // Animate top-right link icon
+            const linkIcon = card.querySelector('.link-icon');
+            const linkTween = linkIcon ? gsap.to(linkIcon, {
+                opacity: 1,
+                color: '#9ca3af',
+                x: -5,
+                y: 5,
+                duration: 0.2,
+                ease: 'power1.out',
+                paused: true
+            }) : null;
+
+            card.addEventListener('mouseenter', () => {
+                cardTween.play();
+                if (tagsTween) tagsTween.play();
+                if (linkTween) linkTween.play();
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                cardTween.reverse();
+                if (tagsTween) tagsTween.reverse();
+                if (linkTween) linkTween.reverse();
+            });
+        });
+    </script>
+</body>
+</html>
