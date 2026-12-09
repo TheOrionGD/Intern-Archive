@@ -17,11 +17,9 @@
 
 ---
 
-<p align="center">
-  [![License](https://img.shields.io/badge/License-MIT-C9A227?style=flat-square)](../LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-C9A227?style=flat-square)](../LICENSE)
   [![Status](https://img.shields.io/badge/Status-Implemented-C0C0C0?style=flat-square)]()
   [![Technology](https://img.shields.io/badge/Built%20With-HTML5%20%7C%20CSS3%20%7C%20JavaScript-D4AF77?style=flat-square)]()
-</p>
 
 ---
 

@@ -9,11 +9,9 @@
 
 ---
 
-<p align="center">
-  [![Portfolio](https://img.shields.io/badge/Portfolio-Internship%20Experience-C9A227?style=flat-square)]()
+[![Portfolio](https://img.shields.io/badge/Portfolio-Internship%20Experience-C9A227?style=flat-square)]()
   [![Degree](https://img.shields.io/badge/Degree-B.E.%20Computer%20Science%20%26%20Engineering-C0C0C0?style=flat-square)]()
   [![Domains](https://img.shields.io/badge/Domains-Cybersecurity%20%7C%20Web%20%7C%20UI%2FUX%20%7C%20Full%20Stack-D4AF77?style=flat-square)]()
-</p>
 
 ---
 
