@@ -1,0 +1,11 @@
+{
+  "session_id": "4260ab96",
+  "host": "Atish",
+  "user": "theoriongd",
+  "start_utc": "2026-12-09T15:22:54.541106+00:00",
+  "end_utc": "2026-12-09T15:22:55.164+00:00",
+  "reason": "max_seconds reached",
+  "log_file": "keys_Atish_20261209_205254_4260ab96.jsonl",
+  "log_sha256": "69a864932b4409c3121f6a0a8b36007bbc9e0b1881bc52d9de1cc6452cd56892",
+  "log_bytes": 592
+}

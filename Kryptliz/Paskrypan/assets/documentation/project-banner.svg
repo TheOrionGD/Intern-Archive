@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title description">
+  <title id="title">Paskrypan project banner</title>
+  <desc id="description">Paskrypan password security tool banner</desc>
+  <rect width="1200" height="360" fill="#F5F1E8"/>
+  <rect x="48" y="48" width="1104" height="264" fill="#FFFFFF" stroke="#000000" stroke-width="4"/>
+  <rect x="48" y="48" width="16" height="264" fill="#B38B6D"/>
+  <text x="112" y="170" fill="#000000" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="72" font-weight="300" letter-spacing="-2">Paskrypan</text>
+  <text x="116" y="218" fill="#4B5563" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" letter-spacing="3">PASSWORD SECURITY TOOL</text>
+  <circle cx="1024" cy="180" r="82" fill="none" stroke="#000000" stroke-width="5"/>
+  <rect x="979" y="158" width="90" height="76" rx="4" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+  <path d="M997 158v-18c0-26 54-26 54 0v18" fill="none" stroke="#000000" stroke-width="5"/>
+  <circle cx="1024" cy="195" r="8" fill="#000000"/>
+  <rect x="1020" y="199" width="8" height="20" fill="#000000"/>
+</svg>

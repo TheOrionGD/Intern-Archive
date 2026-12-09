@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Endpoint Detection Lab</title>
+  <style>
+    :root {
+      /* 50% Silver, 40% Gold, 10% Grey */
+      --bg: #d4d8dd;
+      --bg-2: #c4c9cf;
+      --card: #e5e8ec;
+      --card-2: #dcdfe4;
+      --text: #2f353d;
+      --muted: #5a626e;
+      --accent: #d4af37;
+      --accent-2: #b8962e;
+      --ok: #9e7e1b;
+      --warn: #d4af37;
+      --danger: #8c6d14;
+      --border: #d4af37;
+      --glow: 0 0 0 1px rgba(212, 175, 55, .45), 0 0 24px rgba(212, 175, 55, .20);
+      --radius: 12px;
+      --shadow: 0 10px 30px -12px rgba(47, 53, 61, .20);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(56, 189, 248, .12), transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, rgba(239, 68, 68, .10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ============ TOP NAV ============ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 22px;
+      background: rgba(11, 17, 32, .75);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+
+    .nav .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav .spacer {
+      flex: 1;
+    }
+
+    .nav .tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--muted);
+      border: 1px solid transparent;
+      background: transparent;
+    }
+
+    .nav .tab:hover {
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .nav .tab.active {
+      color: #031018;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ============ SCREENS ============ */
+    .screen {
+      display: none;
+      min-height: calc(100vh - 57px);
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeUp .35s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ============ SPLASH ============ */
+    #screen-splash {
+      display: none;
+    }
+
+    #screen-splash.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      min-height: calc(100vh - 57px);
+    }
+
+    .splash-logo {
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      background: conic-gradient(from 90deg, var(--accent), #6366f1, var(--danger), var(--accent));
+      display: grid;
+      place-items: center;
+      box-shadow: var(--glow);
+      animation: spin 6s linear infinite;
+    }
+
+    .splash-logo::after {
+      content: "🛡";
+      font-size: 40px;
+      animation: spin 6s linear infinite reverse;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .splash-title {
+      margin: 22px 0 6px;
+      font-size: 1.8rem;
+      letter-spacing: .5px;
+    }
+
+    .splash-sub {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .splash-bar {
+      width: 240px;
+      height: 6px;
+      background: var(--card);
+      border-radius: 999px;
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .splash-bar span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #6366f1);
+      animation: load 1.8s ease forwards;
+    }
+
+    @keyframes load {
+      to {
+        width: 100%;
+      }
+    }
+
+    /* ============ LANDING ============ */
+    .landing {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 60px 22px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .landing h1 {
+      font-size: 2.4rem;
+      margin: 0 0 12px;
+      line-height: 1.15;
+    }
+
+    .landing h1 span {
+      color: var(--accent);
+    }
+
+    .landing p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 0 22px;
+    }
+
+    .landing .cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .feature {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: .92rem;
+      color: var(--muted);
+    }
+
+    .feature b {
+      color: var(--text);
+    }
+
+    .feature .ico {
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: .88rem;
+    }
+
+    .hero-card .row:last-child {
+      border-bottom: 0;
+    }
+
+    .hero-card .k {
+      color: var(--muted);
+    }
+
+    .hero-card .v {
+      font-weight: 700;
+    }
+
+    @media (max-width: 780px) {
+      .landing {
+        grid-template-columns: 1fr;
+        padding: 40px 18px;
+      }
+
+      .landing h1 {
+        font-size: 1.9rem;
+      }
+    }
+
+    /* ============ HOME / DASHBOARD ============ */
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 26px 22px 60px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .page-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .page-head .hint {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: .88rem;
+      transition: transform .08s ease, border-color .15s ease, background .15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #031018;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+    }
+
+    button.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    button.ghost {
+      background: transparent;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    .badge .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    .badge.running {
+      background: rgba(239, 68, 68, .15);
+      color: var(--danger);
+    }
+
+    .badge.running .pulse {
+      animation: pulse 1.2s infinite;
+    }
+
+    .badge.clean {
+      background: rgba(34, 197, 94, .15);
+      color: var(--ok);
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .3;
+      }
+    }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 18px;
+      font-size: .88rem;
+    }
+
+    ul.clean li {
+      margin: 3px 0;
+      word-break: break-all;
+    }
+
+    ul.clean li.empty {
+      list-style: none;
+      margin-left: -18px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    pre {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow: auto;
+      font-size: .82rem;
+      line-height: 1.5;
+      margin: 0;
+      min-height: 96px;
+      max-height: 320px;
+      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Input card */
+    .input-card textarea {
+      width: 100%;
+      min-height: 90px;
+      resize: vertical;
+      background: #020617;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: .88rem;
+      outline: none;
+    }
+
+    .input-card textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, .15);
+    }
+
+    .input-card .row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .input-card .meta {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .counter {
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    /* Timer ring */
+    .timer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ring {
+      --p: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) calc(var(--p) * 1%), #0b1220 0);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .ring::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: var(--card-2);
+    }
+
+    .ring span {
+      position: relative;
+      font-weight: 800;
+      font-size: .85rem;
+    }
+
+    .timer .label {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    /* ============ HISTORY ============ */
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .85rem;
+    }
+
+    .history-table th,
+    .history-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .history-table th {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      font-size: .72rem;
+    }
+
+    .history-table tr:hover td {
+      background: rgba(56, 189, 248, .05);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    .tag.ok {
+      background: rgba(34, 197, 94, .15);
+      color: var(--ok);
+    }
+
+    .tag.warn {
+      background: rgba(245, 158, 11, .15);
+      color: var(--warn);
+    }
+
+    .tag.danger {
+      background: rgba(239, 68, 68, .15);
+      color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 0;
+      font-style: italic;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      font-size: .88rem;
+      max-width: 340px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .2s ease, transform .2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    .toast.err {
+      border-left-color: var(--danger);
+    }
+
+    .toast.ok {
+      border-left-color: var(--ok);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav">
+    <div class="brand"><span class="dot"></span> EDL</div>
+    <div class="spacer"></div>
+    <button class="tab" data-screen="landing">Home</button>
+    <button class="tab" data-screen="home">Console</button>
+    <button class="tab" data-screen="history">History</button>
+  </nav>
+
+  <!-- ============ SPLASH ============ -->
+  <section id="screen-splash" class="screen active">
+    <div class="splash-logo"></div>
+    <div class="splash-title">Endpoint Detection Lab</div>
+    <div class="splash-sub">Booting isolated simulation environment…</div>
+    <div class="splash-bar"><span></span></div>
+  </section>
+
+  <!-- ============ LANDING ============ -->
+  <section id="screen-landing" class="screen">
+    <div class="landing">
+      <div>
+        <h1>Blue-Team <span>/</span> Red-Team<br />Endpoint Simulation Console</h1>
+        <p>
+          A sandboxed, self-limiting capture lab for teaching endpoint detection.
+          Start a capture, type test text to simulate keystrokes, then run
+          remediation and verify the full <b>attack → detect → kill</b> loop — all
+          inside <code>C:\Temp\Lab</code> on an isolated VM.
+        </p>
+        <div class="cta">
+          <button class="primary" data-screen="home">Launch Console →</button>
+          <button class="ghost" data-screen="history">View History</button>
+        </div>
+        <div class="feature-list">
+          <div class="feature"><span class="ico">🛡</span>
+            <div><b>Sandboxed capture</b> — every write stays inside <code>C:\Temp\Lab</code>.</div>
+          </div>
+          <div class="feature"><span class="ico">⏱</span>
+            <div><b>Self-limiting</b> — hard 30s / byte caps, auto-stop, graceful shutdown.</div>
+          </div>
+          <div class="feature"><span class="ico">🧾</span>
+            <div><b>Chain-of-custody</b> — SHA-256 manifest per session.</div>
+          </div>
+          <div class="feature"><span class="ico">🚨</span>
+            <div><b>Auto-remediation</b> — detector kills the PID and quarantines logs.</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="row"><span class="k">Mode</span><span class="v">Isolated VM</span></div>
+        <div class="row"><span class="k">Sandbox</span><span class="v">C:\Temp\Lab</span></div>
+        <div class="row"><span class="k">Max runtime</span><span class="v">30s</span></div>
+        <div class="row"><span class="k">Byte cap</span><span class="v">1,000,000</span></div>
+        <div class="row"><span class="k">Network</span><span class="v" style="color:var(--ok)">Disabled</span></div>
+        <div class="row"><span class="k">Safety gate</span><span class="v" style="color:var(--accent)">LAB_MODE=1</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOME / CONSOLE ============ -->
+  <section id="screen-home" class="screen">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <h2>Simulation Console</h2>
+          <div class="hint">Start capture → type test text → remediate → verify.</div>
+        </div>
+        <div class="timer">
+          <div class="ring" id="timerRing" style="--p:0"><span id="timerText">--</span></div>
+          <div class="label">Session<br />timer</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="primary" id="btnStart">▶ Start Capture (30s)</button>
+        <button class="danger" id="btnRemediate">⛔ Run Remediation</button>
+        <button id="btnVerify">✅ Run Full Verification</button>
+        <button class="ghost" id="btnRefresh">↻ Refresh</button>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Capture Status</h3>
+          <div id="statusBadge" class="badge clean"><span class="pulse"></span> STOPPED</div>
+          <div id="statusPid" style="margin-top:10px;color:var(--muted);font-size:.82rem;">No active capture process
+          </div>
+        </div>
+        <div class="card">
+          <h3>Active Lab Logs</h3>
+          <ul class="clean" id="activeLogs">
+            <li class="empty">None</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Quarantined Files</h3>
+          <ul class="clean" id="quarantinedFiles">
+            <li class="empty">None</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card input-card" style="margin-bottom:18px;">
+        <h3>Simulate Keystrokes</h3>
+        <textarea id="simText"
+          placeholder="Type here to simulate keystrokes the lab will capture. Try: hello world — then press 'Send to Capture'."></textarea>
+        <div class="row">
+          <button id="btnSend" class="primary">Send to Capture</button>
+          <span class="meta">Each character is logged as a capture event (lab-only).</span>
+          <span class="counter" id="charCount">0 chars</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <h3>Command Output</h3>
+        <pre id="cmdOutput">Ready.</pre>
+      </div>
+
+      <div class="card">
+        <h3>Recent Remediation Audit Log</h3>
+        <pre id="auditLog">No entries yet.</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section id="screen-history" class="screen">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <h2>Session History</h2>
+          <div class="hint">Every capture / remediation / verification run is recorded locally.</div>
+        </div>
+        <button class="ghost" id="btnClearHistory">Clear History</button>
+      </div>
+
+      <div class="card">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Action</th>
+              <th>Result</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr>
+              <td colspan="4" class="empty-state">No history yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       Endpoint Detection Lab — single-file SPA
+       ===================================================================== */
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => [...document.querySelectorAll(s)];
+
+    const HISTORY_KEY = "edl.history.v1";
+    const SPLASH_MS = 1900;
+    const CAPTURE_MS = 30_000;
+
+    let captureTimer = null;
+    let captureEnd = 0;
+
+    /* ---------- toast ---------- */
+    function toast(msg, type = "") {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.className = "toast show " + type;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => (el.className = "toast " + type), 2600);
+    }
+
+    /* ---------- screen router ---------- */
+    function go(screen) {
+      $$(".screen").forEach((s) => s.classList.remove("active"));
+      const el = document.getElementById("screen-" + screen);
+      if (el) el.classList.add("active");
+      $$(".nav .tab").forEach((t) => t.classList.toggle("active", t.dataset.screen === screen));
+      if (screen === "history") renderHistory();
+      if (screen === "home") refreshStatus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-screen]");
+      if (t) go(t.dataset.screen);
+    });
+
+    /* ---------- history storage ---------- */
+    function loadHistory() {
+      try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveHistory(rows) {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(rows.slice(0, 200)));
+    }
+    function pushHistory(action, result, details = "") {
+      const rows = loadHistory();
+      rows.unshift({
+        ts: new Date().toISOString(),
+        action, result, details
+      });
+      saveHistory(rows);
+      if ($("#screen-history").classList.contains("active")) renderHistory();
+    }
+    function renderHistory() {
+      const rows = loadHistory();
+      const body = $("#historyBody");
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="4" class="empty-state">No history yet.</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map((r) => {
+        const cls = r.result === "OK" ? "ok" : r.result === "WARN" ? "warn" : "danger";
+        return `<tr>
+      <td>${new Date(r.ts).toLocaleString()}</td>
+      <td>${r.action}</td>
+      <td><span class="tag ${cls}">${r.result}</span></td>
+      <td>${r.details || "—"}</td>
+    </tr>`;
+      }).join("");
+    }
+    $("#btnClearHistory").addEventListener("click", () => {
+      if (!confirm("Clear all local history?")) return;
+      saveHistory([]);
+      renderHistory();
+      toast("History cleared.", "ok");
+    });
+
+    /* ---------- splash -> landing ---------- */
+    window.addEventListener("load", () => {
+      $("#screen-splash").classList.add("active");
+      setTimeout(() => {
+        $("#screen-splash").classList.remove("active");
+        go("landing");
+      }, SPLASH_MS);
+    });
+
+    /* ---------- API wrapper (graceful if backend is down) ---------- */
+    async function api(path, method = "GET", body = null) {
+      try {
+        const res = await fetch(path, {
+          method,
+          headers: body ? { "Content-Type": "application/json" } : {},
+          body: body ? JSON.stringify(body) : null
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      } catch (err) {
+        return { _offline: true, error: String(err) };
+      }
+    }
+
+    /* ---------- status refresh ---------- */
+    async function refreshStatus() {
+      const data = await api("/api/status");
+
+      const badge = $("#statusBadge");
+      const pidEl = $("#statusPid");
+      const running = !!data.capture_running;
+
+      if (running) {
+        badge.className = "badge running";
+        badge.innerHTML = '<span class="pulse"></span> RUNNING';
+        pidEl.textContent = "PID: " + (data.capture_pid ?? "—");
+      } else {
+        badge.className = "badge clean";
+        badge.innerHTML = '<span class="pulse"></span> STOPPED';
+        pidEl.textContent = "No active capture process";
+      }
+
+      const activeEl = $("#activeLogs");
+      const active = data.active_logs || [];
+      activeEl.innerHTML = active.length
+        ? active.map((f) => `<li>${escapeHtml(f)}</li>`).join("")
+        : '<li class="empty">None</li>';
+
+      const quarEl = $("#quarantinedFiles");
+      const quar = data.quarantined_files || [];
+      quarEl.innerHTML = quar.length
+        ? quar.map((f) => `<li>${escapeHtml(f)}</li>`).join("")
+        : '<li class="empty">None</li>';
+
+      const auditEl = $("#auditLog");
+      const audit = data.audit_entries || [];
+      auditEl.textContent = audit.length ? JSON.stringify(audit, null, 2) : "No entries yet.";
+
+      return data;
+    }
+    setInterval(() => {
+      if ($("#screen-home").classList.contains("active")) refreshStatus();
+    }, 2000);
+
+    /* ---------- actions ---------- */
+    async function startCapture() {
+      $("#cmdOutput").textContent = "Starting capture…";
+      const data = await api("/api/start", "POST");
+      const out = data.output || data.message || (data._offline ? `[error] Backend unreachable: ${data.error}` : JSON.stringify(data));
+      $("#cmdOutput").textContent = out;
+
+      if (!data._offline && data.capture_running !== false) {
+        beginTimer();
+        pushHistory("Start Capture", "OK", out.slice(0, 120));
+        toast("Capture started.", "ok");
+      } else {
+        pushHistory("Start Capture", "WARN", out.slice(0, 120));
+        toast("Capture not started (offline?).", "err");
+      }
+      refreshStatus();
+    }
+
+    async function remediate() {
+      $("#cmdOutput").textContent = "Running remediation…";
+      const data = await api("/api/remediate", "POST");
+      const out = data.output || data.message || (data._offline ? "[offline] Backend not reachable." : JSON.stringify(data));
+      $("#cmdOutput").textContent = out;
+      pushHistory("Run Remediation", data._offline ? "WARN" : "OK", out.slice(0, 120));
+      toast(data._offline ? "Remediation offline." : "Remediation complete.", data._offline ? "err" : "ok");
+      stopTimer();
+      refreshStatus();
+    }
+
+    async function verify() {
+      $("#cmdOutput").textContent = "Running full verification…";
+      const data = await api("/api/verify", "POST");
+      const out = data.output || data.message || (data._offline ? "[offline] Backend not reachable." : JSON.stringify(data));
+      $("#cmdOutput").textContent = out;
+      const ok = /pass/i.test(out) || data.pass === true;
+      pushHistory("Full Verification", ok ? "OK" : "WARN", out.slice(0, 120));
+      toast(ok ? "Verification PASSED." : "Verification finished.", ok ? "ok" : "");
+      refreshStatus();
+    }
+
+    /* ---------- simulate keystrokes ---------- */
+    $("#simText").addEventListener("input", (e) => {
+      const n = e.target.value.length;
+      $("#charCount").textContent = n + " chars";
+    });
+    $("#btnSend").addEventListener("click", async () => {
+      const text = $("#simText").value;
+      if (!text) return toast("Type something first.", "err");
+      $("#cmdOutput").textContent = "Sending simulated keystrokes…";
+      const data = await api("/api/type", "POST", { text });
+      const out = data.output || data.message || (data._offline
+        ? `[offline] Would have sent ${text.length} chars to the capture log.`
+        : JSON.stringify(data));
+      $("#cmdOutput").textContent = out;
+      pushHistory("Simulate Keystrokes", data._offline ? "WARN" : "OK", `${text.length} chars`);
+      toast(`Sent ${text.length} chars.`, data._offline ? "err" : "ok");
+      refreshStatus();
+    });
+
+    /* ---------- button wiring ---------- */
+    $("#btnStart").addEventListener("click", startCapture);
+    $("#btnRemediate").addEventListener("click", remediate);
+    $("#btnVerify").addEventListener("click", verify);
+    $("#btnRefresh").addEventListener("click", () => { refreshStatus(); toast("Refreshed."); });
+
+    /* ---------- capture timer ring ---------- */
+    function beginTimer() {
+      stopTimer();
+      captureEnd = Date.now() + CAPTURE_MS;
+      tickTimer();
+      captureTimer = setInterval(tickTimer, 200);
+    }
+    function stopTimer() {
+      if (captureTimer) { clearInterval(captureTimer); captureTimer = null; }
+      setRing(0);
+      $("#timerText").textContent = "--";
+    }
+    function tickTimer() {
+      const left = Math.max(0, captureEnd - Date.now());
+      const pct = 100 - (left / CAPTURE_MS) * 100;
+      setRing(pct);
+      $("#timerText").textContent = Math.ceil(left / 1000) + "s";
+      if (left <= 0) {
+        stopTimer();
+        refreshStatus();
+        pushHistory("Capture auto-stop", "OK", "30s cap reached");
+        toast("Capture auto-stopped (30s cap).", "ok");
+      }
+    }
+    function setRing(pct) {
+      $("#timerRing").style.setProperty("--p", pct.toFixed(0));
+    }
+
+    /* ---------- helpers ---------- */
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    /* initial */
+    refreshStatus();
+  </script>
+</body>
+
+</html>

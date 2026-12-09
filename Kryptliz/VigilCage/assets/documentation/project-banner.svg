@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="VigilCage Project Banner">
+  <defs>
+    <linearGradient id="silverBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5E8EC" />
+      <stop offset="55%" stop-color="#D4D8DD" />
+      <stop offset="100%" stop-color="#C4C9CF" />
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9E7E1B" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#E6C350" />
+    </linearGradient>
+  </defs>
+
+  <!-- 50% Silver Background -->
+  <rect width="1200" height="320" rx="16" fill="url(#silverBg)" />
+
+  <!-- 40% Gold Frame & Accents -->
+  <rect x="14" y="14" width="1172" height="292" rx="12" fill="none" stroke="url(#goldAccent)" stroke-width="4" />
+  <rect x="36" y="44" width="8" height="232" rx="4" fill="url(#goldAccent)" />
+
+  <!-- Shield / Cage Emblem -->
+  <g transform="translate(88, 86)">
+    <path d="M64 0 L128 24 V74 C128 112 98 138 64 152 C30 138 0 112 0 74 V24 Z" fill="#2F353D" stroke="#D4AF37" stroke-width="4" />
+    <line x1="40" y1="36" x2="40" y2="114" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" />
+    <line x1="64" y1="28" x2="64" y2="124" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" />
+    <line x1="88" y1="36" x2="88" y2="114" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" />
+    <line x1="28" y1="74" x2="100" y2="74" stroke="#E5E8EC" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Title & Tagline (10% Grey Text + Gold Highlights) -->
+  <text x="256" y="142" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="64" font-weight="800" fill="#2F353D" letter-spacing="1">
+    VigilCage
+  </text>
+  <text x="258" y="188" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" fill="#9E7E1B">
+    Isolated Endpoint Detection, Sandboxed Capture &amp; Auto-Remediation Lab
+  </text>
+
+  <!-- Pill Badges -->
+  <g transform="translate(258, 218)">
+    <rect x="0" y="0" width="170" height="34" rx="17" fill="#D4AF37" />
+    <text x="85" y="22" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#2F353D">LAB_MODE=1 Gated</text>
+
+    <rect x="184" y="0" width="180" height="34" rx="17" fill="#2F353D" />
+    <text x="274" y="22" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#E5E8EC">psutil Remediation</text>
+
+    <rect x="378" y="0" width="190" height="34" rx="17" fill="#E5E8EC" stroke="#D4AF37" stroke-width="2" />
+    <text x="473" y="22" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#2F353D">SHA-256 Custody</text>
+  </g>
+</svg>

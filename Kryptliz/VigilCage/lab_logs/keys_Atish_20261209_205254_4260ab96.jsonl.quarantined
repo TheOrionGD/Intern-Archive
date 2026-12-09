@@ -1,0 +1,4 @@
+{"event": "session_start", "session_id": "4260ab96", "host": "Atish", "user": "theoriongd", "sandbox": "P:\\DBH\\lab_logs", "max_seconds": 30, "max_bytes": 1000000, "ts": "2026-12-09T15:22:54.559+00:00"}
+{"event": "key", "session_id": "4260ab96", "kind": "special", "value": "esc", "window": "*academic projects - Notepad", "ts": "2026-12-09T15:22:55.005+00:00"}
+{"event": "stop", "reason": "ESC pressed", "ts": "2026-12-09T15:22:55.161+00:00"}
+{"event": "session_end", "session_id": "4260ab96", "reason": "max_seconds reached", "duration_s": 0.62, "ts": "2026-12-09T15:22:55.163+00:00"}

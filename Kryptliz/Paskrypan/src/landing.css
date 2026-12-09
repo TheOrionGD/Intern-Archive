@@ -1,0 +1,189 @@
+:root {
+    --swiss-black: #000000;
+    --swiss-white: #FFFFFF;
+    --swiss-paper: #F5F1E8;
+    --swiss-grey: #808080;
+    --swiss-tan: #B38B6D;
+    --swiss-text: #4B5563;
+    --swiss-rule: #E5E7EB;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--swiss-white);
+    color: var(--swiss-black);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.navbar {
+    max-width: 72rem;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--swiss-rule);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.logo img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+}
+
+.hero,
+.features,
+footer {
+    border-top: 1px solid var(--swiss-rule);
+}
+
+.hero {
+    flex: 1;
+    max-width: 72rem;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+    align-content: center;
+    padding: 6rem 2rem;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.58)), url("../climate_rain.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+.hero h1 {
+    grid-column: 1 / span 9;
+    margin: 0;
+    max-width: 11ch;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+}
+
+.hero p {
+    grid-column: 1 / span 7;
+    margin: 1.5rem 0 2rem;
+    color: var(--swiss-text);
+    font-size: 1.125rem;
+}
+
+.btn-launch,
+.button {
+    grid-column: 1 / span 3;
+    justify-self: start;
+    padding: 1rem 2rem;
+    border: 1px solid var(--swiss-black);
+    border-radius: 0;
+    background: var(--swiss-black);
+    color: var(--swiss-white);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+.btn-launch:hover,
+.button:hover {
+    background: #1F2937;
+}
+
+a:focus-visible,
+.button:focus-visible,
+.btn-launch:focus-visible {
+    outline: 2px solid var(--swiss-black);
+    outline-offset: 3px;
+}
+
+.features {
+    background: var(--swiss-paper);
+}
+
+.features-grid {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+}
+
+.feature-card {
+    grid-column: span 4;
+    border-top: 2px solid var(--swiss-black);
+    padding-top: 1.5rem;
+    color: var(--swiss-text);
+    transition: border-color 200ms ease;
+}
+
+.feature-card:hover {
+    border-top-color: var(--swiss-tan);
+}
+
+.feature-card h3 {
+    margin: 0 0 0.75rem;
+    color: var(--swiss-black);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.feature-card p {
+    margin: 0;
+}
+
+footer {
+    padding: 1.5rem 2rem;
+    color: var(--swiss-text);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+@media (max-width: 800px) {
+    .hero,
+    .features-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 1.5rem;
+        padding: 4rem 1.5rem;
+    }
+
+    .hero h1,
+    .hero p,
+    .btn-launch {
+        grid-column: 1 / -1;
+    }
+
+    .feature-card {
+        grid-column: 1 / -1;
+    }
+
+    .navbar {
+        padding-inline: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feature-card,
+    .btn-launch {
+        transition: none;
+    }
+}

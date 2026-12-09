@@ -1,0 +1,14 @@
+{"event": "session_start", "session_id": "d7eb3cdb", "host": "Atish", "user": "theoriongd", "sandbox": "P:\\DBH", "max_seconds": 30, "max_bytes": 1000000, "ts": "2026-12-09T15:12:52.400+00:00"}
+{"event": "key", "session_id": "d7eb3cdb", "kind": "char", "value": "l", "window": "DBH - Antigravity IDE - keys_Atish_20261209_204234_92785ee7.jsonl", "ts": "2026-12-09T15:12:54.155+00:00"}
+{"event": "key", "session_id": "d7eb3cdb", "kind": "char", "value": "a", "window": "DBH - Antigravity IDE - keys_Atish_20261209_204234_92785ee7.jsonl", "ts": "2026-12-09T15:12:54.158+00:00"}
+{"event": "key", "session_id": "d7eb3cdb", "kind": "char", "value": "b", "window": "DBH - Antigravity IDE - keys_Atish_20261209_204234_92785ee7.jsonl", "ts": "2026-12-09T15:12:54.160+00:00"}
+{"event": "key", "session_id": "d7eb3cdb", "kind": "char", "value": "_", "window": "DBH - Antigravity IDE - keys_Atish_20261209_204234_92785ee7.jsonl", "ts": "2026-12-09T15:12:54.178+00:00"}
+{"event": "key", "session_id": "d7eb3cdb", "kind": "char", "value": "t", "window": "DBH - Antigravity IDE - keys_Atish_20261209_204234_92785ee7.jsonl", "ts": "2026-12-09T15:12:54.180+00:00"}
+{"event": "key", "session_id": "d7eb3cdb", "kind": "char", "value": "e", "window": "DBH - Antigravity IDE - keys_Atish_20261209_204234_92785ee7.jsonl", "ts": "2026-12-09T15:12:54.182+00:00"}
+{"event": "key", "session_id": "d7eb3cdb", "kind": "char", "value": "s", "window": "DBH - Antigravity IDE - keys_Atish_20261209_204234_92785ee7.jsonl", "ts": "2026-12-09T15:12:54.184+00:00"}
+{"event": "key", "session_id": "d7eb3cdb", "kind": "char", "value": "t", "window": "DBH - Antigravity IDE - keys_Atish_20261209_204234_92785ee7.jsonl", "ts": "2026-12-09T15:12:54.187+00:00"}
+{"event": "key", "session_id": "d7eb3cdb", "kind": "char", "value": "_", "window": "DBH - Antigravity IDE - keys_Atish_20261209_204234_92785ee7.jsonl", "ts": "2026-12-09T15:12:54.190+00:00"}
+{"event": "key", "session_id": "d7eb3cdb", "kind": "char", "value": "1", "window": "DBH - Antigravity IDE - keys_Atish_20261209_204234_92785ee7.jsonl", "ts": "2026-12-09T15:12:54.194+00:00"}
+{"event": "key", "session_id": "d7eb3cdb", "kind": "char", "value": "2", "window": "DBH - Antigravity IDE - keys_Atish_20261209_204234_92785ee7.jsonl", "ts": "2026-12-09T15:12:54.196+00:00"}
+{"event": "key", "session_id": "d7eb3cdb", "kind": "char", "value": "3", "window": "DBH - Antigravity IDE - keys_Atish_20261209_204234_92785ee7.jsonl", "ts": "2026-12-09T15:12:54.197+00:00"}
+{"event": "clipboard", "session_id": "d7eb3cdb", "value": "LAB_MODE=1 Gate: lab_keylogger.py exits immediately unless LAB_MODE=1 is explicitly set in the process environment.\n\n  \nSandbox Path Validation: validate_sandbox_path() resolves --sandbox and rejects ", "ts": "2026-12-09T15:12:54.512+00:00"}

@@ -1,0 +1,19 @@
+2026-12-09 20:42:34,862 | <session_start> 
+2026-12-09 20:42:36,450 | [char] 'l'
+2026-12-09 20:42:36,454 | [char] 'a'
+2026-12-09 20:42:36,471 | [char] 'b'
+2026-12-09 20:42:36,478 | [char] '_'
+2026-12-09 20:42:36,481 | [char] 't'
+2026-12-09 20:42:36,483 | [char] 'e'
+2026-12-09 20:42:36,485 | [char] 's'
+2026-12-09 20:42:36,488 | [char] 't'
+2026-12-09 20:42:36,492 | [char] '_'
+2026-12-09 20:42:36,494 | [char] '1'
+2026-12-09 20:42:36,496 | [char] '2'
+2026-12-09 20:42:36,499 | [char] '3'
+2026-12-09 20:42:37,000 | <clipboard> LAB_MODE=1 Gate: lab_keylogger.py exits immediately unless LAB_MODE=1 is explicitly set in the process environment.
+
+  
+Sandbox Path Validation: validate_sandbox_path() resolves --sandbox and rejects 
+2026-12-09 20:42:37,614 | <mouse_click> 
+2026-12-09 20:42:40,112 | <mouse_click> 

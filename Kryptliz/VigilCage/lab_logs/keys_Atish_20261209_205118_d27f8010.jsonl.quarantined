@@ -1,0 +1,14 @@
+{"event": "session_start", "session_id": "d27f8010", "host": "Atish", "user": "theoriongd", "sandbox": "P:\\DBH\\lab_logs", "max_seconds": 30, "max_bytes": 1000000, "ts": "2026-12-09T15:21:18.753+00:00"}
+{"event": "key", "session_id": "d27f8010", "kind": "char", "value": "l", "window": "DBH - Antigravity IDE", "ts": "2026-12-09T15:21:20.571+00:00"}
+{"event": "key", "session_id": "d27f8010", "kind": "char", "value": "a", "window": "DBH - Antigravity IDE", "ts": "2026-12-09T15:21:20.574+00:00"}
+{"event": "key", "session_id": "d27f8010", "kind": "char", "value": "b", "window": "DBH - Antigravity IDE", "ts": "2026-12-09T15:21:20.576+00:00"}
+{"event": "key", "session_id": "d27f8010", "kind": "char", "value": "_", "window": "DBH - Antigravity IDE", "ts": "2026-12-09T15:21:20.577+00:00"}
+{"event": "key", "session_id": "d27f8010", "kind": "char", "value": "t", "window": "DBH - Antigravity IDE", "ts": "2026-12-09T15:21:20.596+00:00"}
+{"event": "key", "session_id": "d27f8010", "kind": "char", "value": "e", "window": "DBH - Antigravity IDE", "ts": "2026-12-09T15:21:20.599+00:00"}
+{"event": "key", "session_id": "d27f8010", "kind": "char", "value": "s", "window": "DBH - Antigravity IDE", "ts": "2026-12-09T15:21:20.602+00:00"}
+{"event": "key", "session_id": "d27f8010", "kind": "char", "value": "t", "window": "DBH - Antigravity IDE", "ts": "2026-12-09T15:21:20.604+00:00"}
+{"event": "key", "session_id": "d27f8010", "kind": "char", "value": "_", "window": "DBH - Antigravity IDE", "ts": "2026-12-09T15:21:20.607+00:00"}
+{"event": "key", "session_id": "d27f8010", "kind": "char", "value": "1", "window": "DBH - Antigravity IDE", "ts": "2026-12-09T15:21:20.611+00:00"}
+{"event": "key", "session_id": "d27f8010", "kind": "char", "value": "2", "window": "DBH - Antigravity IDE", "ts": "2026-12-09T15:21:20.615+00:00"}
+{"event": "key", "session_id": "d27f8010", "kind": "char", "value": "3", "window": "DBH - Antigravity IDE", "ts": "2026-12-09T15:21:20.618+00:00"}
+{"event": "mouse_click", "session_id": "d27f8010", "button": "Button.left", "x": 1217, "y": 890, "window": "DBH - Antigravity IDE", "ts": "2026-12-09T15:21:22.123+00:00"}

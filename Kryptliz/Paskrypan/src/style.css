@@ -1,0 +1,367 @@
+:root {
+    --swiss-black: #000000;
+    --swiss-white: #FFFFFF;
+    --swiss-paper: #F5F1E8;
+    --swiss-grey: #808080;
+    --swiss-tan: #B38B6D;
+    --swiss-text: #4B5563;
+    --swiss-rule: #E5E7EB;
+    --strength-weak: #B91C1C;
+    --strength-medium: #A16207;
+    --strength-strong: #166534;
+    --text-muted: #4B5563;
+    --card-bg: #FFFFFF;
+    --accent: #000000;
+    --accent-hover: #1F2937;
+    --border-color: #E5E7EB;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 4rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: var(--swiss-white);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)), url("../climate_fog.jpg");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: var(--swiss-black);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 36rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+}
+
+h1 {
+    margin: 0 0 0.25rem;
+    font-size: 3rem;
+}
+
+.subtitle,
+.feedback-message,
+.eyebrow {
+    color: var(--swiss-text);
+}
+
+.subtitle {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.card {
+    border-top: 2px solid var(--swiss-black);
+    padding-top: 1.5rem;
+    color: var(--swiss-text);
+    transition: border-color 200ms ease;
+}
+
+.card:hover {
+    border-top-color: var(--swiss-tan);
+}
+
+.generator-card,
+.history-card {
+    border-top: 1px solid var(--swiss-rule);
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--swiss-black);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+input[type="password"],
+input[type="text"] {
+    width: 100%;
+    padding: 0.875rem 4.75rem 0.875rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--swiss-black);
+    border-radius: 0;
+    background: transparent;
+    color: var(--swiss-black);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 1.125rem;
+    transition: border-color 200ms ease;
+}
+
+input[type="text"] {
+    padding-right: 0;
+}
+
+input[type="password"]:focus,
+input[type="text"]:focus {
+    outline: none;
+    border-bottom-width: 2px;
+}
+
+.eye-icon,
+.copy-icon {
+    position: absolute;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--swiss-text);
+    cursor: pointer;
+    transition: color 200ms ease;
+}
+
+.eye-icon {
+    right: 0;
+}
+
+.copy-icon {
+    right: 2.25rem;
+}
+
+.eye-icon:hover,
+.copy-icon:hover {
+    color: var(--swiss-black);
+}
+
+.eye-icon:focus-visible,
+.copy-icon:focus-visible,
+.btn:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--swiss-black);
+    outline-offset: 3px;
+}
+
+.strength-meter {
+    height: 2px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    background: var(--swiss-rule);
+}
+
+.strength-bar {
+    width: 0;
+    height: 100%;
+    background: var(--strength-weak);
+    transition: width 200ms ease, background-color 200ms ease;
+}
+
+.feedback-message {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+#pwnedMessage {
+    margin-top: 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--swiss-rule);
+    border-bottom: 1px solid var(--swiss-rule);
+    color: var(--strength-weak);
+    font-weight: 600;
+}
+
+.generator-card h3,
+.history-card h3 {
+    margin: 0 0 1.25rem;
+    color: var(--swiss-black);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.keyword-container {
+    margin-bottom: 1.25rem;
+}
+
+.keyword-container input {
+    padding: 0.625rem 0;
+}
+
+#crackTimeMessage {
+    margin-bottom: 0.375rem;
+    color: var(--swiss-text);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.history-header {
+    margin-bottom: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-header h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.history-header span {
+    color: var(--swiss-text);
+    font-size: 0.75rem;
+}
+
+#passwordHistory {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#passwordHistory li {
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--swiss-rule);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.slider-container {
+    margin-bottom: 1.5rem;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--swiss-black);
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-container input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.checkmark {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--swiss-black);
+    border-radius: 0;
+    background: var(--swiss-white);
+    transition: background-color 200ms ease;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background: var(--swiss-black);
+}
+
+.checkmark:after {
+    content: "";
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    width: 0.25rem;
+    height: 0.5rem;
+    display: block;
+    border: solid var(--swiss-white);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-container input:focus-visible ~ .checkmark {
+    outline: 2px solid var(--swiss-black);
+    outline-offset: 3px;
+}
+
+.btn {
+    width: 100%;
+    padding: 1rem 2rem;
+    border: 1px solid var(--swiss-black);
+    border-radius: 0;
+    background: var(--swiss-black);
+    color: var(--swiss-white);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+.btn:hover {
+    background: #1F2937;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 2rem 1.25rem;
+    }
+
+    h1 {
+        font-size: 2.25rem;
+    }
+
+    .container {
+        gap: 2.5rem;
+    }
+
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .eye-icon,
+    .copy-icon,
+    .strength-bar,
+    .checkmark,
+    .btn,
+    input {
+        transition: none;
+    }
+}
